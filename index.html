@@ -1,127 +1,948 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cliston Lieon Lobo | Portfolio</title>
+  
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css" rel="stylesheet" />
 
-        <link rel="stylesheet" href="assets/css/styles.css">
+  <style>
+    :root {
+      --bg-glass: rgba(10, 15, 26, 0.5);
+      --bg-glass-strong: rgba(10, 15, 26, 0.75);
+      --border-glass: rgba(255, 255, 255, 0.18);
+      --border-hover: rgba(56, 189, 248, 0.85);
+      --accent-cyan: #38bdf8;
+      --accent-blue: #60a5fa;
+      --accent-glow: rgba(56, 189, 248, 0.4);
+      --text-main: #ffffff;
+      --text-dim: #cbd5e1;
+    }
 
-        <!-- =====BOX ICONS===== -->
-        <link href='https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css' rel='stylesheet'>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        <title>Portfolio website complete</title>
-    </head>
-    <body>
-        <!--===== HEADER =====-->
-        <header class="l-header">
-            <nav class="nav bd-grid">
-             
-                <div class="nav__menu" id="nav-menu">
-                    <ul class="nav__list">
-                        <li class="nav__item"><a href="#home" class="nav__link active-link">Home</a></li>
-                        <li class="nav__item"><a href="#about" class="nav__link">About</a></li>
-                        <li class="nav__item"><a href="#projects" class="nav__link">Projects</a></li>
-                        <li class="nav__item"><a href="#contact" class="nav__link">Contact</a></li>
-                    </ul>
-                </div>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #030712;
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
 
-                <div class="nav__toggle" id="nav-toggle">
-                    <i class='bx bx-menu'></i>
-                </div>
-            </nav>
-        </header>
+    /* Crisp Visible Background Image */
+    .bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -2;
+      background-image: url('assets/img/cliston.png');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      filter: brightness(0.92) contrast(1.05) saturate(1.05);
+      transform: scale(1.01);
+    }
 
-        <main class="l-main">
-          <!--===== HOME =====-->
-<section class="home bd-grid" id="home">
-    <div class="home__data">
-        <h1 class="home__title">Hi,<br>I'am <span class="home__title-color">Cliston Lobo</span><br>Software Developer</h1>
+    .bg-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      pointer-events: none;
+      background: 
+        radial-gradient(circle at center, rgba(3, 7, 18, 0.15) 0%, rgba(3, 7, 18, 0.45) 100%),
+        linear-gradient(180deg, rgba(3, 7, 18, 0.3) 0%, transparent 40%, rgba(3, 7, 18, 0.6) 100%);
+    }
 
-        <a href="#contact" class="button">Contact</a>
-        <a href="assets/resume/Cliston_Lobo_Resume.pdf" class="button" download>Download Resume</a>
-    </div>
+    /* Minimalist Preloader */
+    #preloader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: #030712;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.8s;
+    }
 
-    <div class="home__social">
-        <a href="https://www.linkedin.com/in/cliston-lieon-lobo-994903251" class="home__social-icon" target="_blank">
-            <i class='bx bxl-linkedin'></i>
+    #preloader.fade-out {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: 4px;
+      color: #ffffff;
+      margin-bottom: 1.5rem;
+    }
+
+    .loader-line {
+      width: 160px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.1);
+      position: relative;
+      overflow: hidden;
+      border-radius: 99px;
+    }
+
+    .loader-line::after {
+      content: '';
+      position: absolute;
+      left: -100%;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 12px var(--accent-cyan);
+      animation: sweep 1.4s infinite;
+    }
+
+    @keyframes sweep {
+      100% { left: 100%; }
+    }
+
+    /* Floating Navigation */
+    .header {
+      position: fixed;
+      top: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 3rem);
+      max-width: 1100px;
+      background: rgba(10, 15, 26, 0.55);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-glass);
+      border-radius: 100px;
+      z-index: 100;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.85rem 2rem;
+    }
+
+    .nav__logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .nav__list {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav__link {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+    }
+
+    .nav__link:hover {
+      color: var(--accent-cyan);
+      text-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    /* Layout Containers */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.8rem;
+    }
+
+    .section {
+      padding: 9rem 0 6rem;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.2rem, 4.5vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 3.5rem;
+      position: relative;
+      display: inline-block;
+      color: #ffffff;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+    }
+
+    .section-title::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 55px;
+      height: 3px;
+      background: var(--accent-cyan);
+      border-radius: 99px;
+      box-shadow: 0 0 14px var(--accent-cyan);
+    }
+
+    /* Hero Section */
+    .home {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 1.5rem 4rem;
+    }
+
+    .home__data {
+      max-width: 950px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .home__title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.8rem, 6.5vw, 5.2rem);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      margin-bottom: 2.5rem;
+      text-shadow: 0 8px 30px rgba(0, 0, 0, 0.9);
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .home__title.slide-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .home__title-color {
+      background: linear-gradient(135deg, #ffffff 20%, var(--accent-cyan) 80%, var(--accent-blue) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 35px var(--accent-glow));
+    }
+
+    /* Buttons */
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.4rem;
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.25s, transform 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.25s;
+    }
+
+    .button-group.slide-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .button {
+      padding: 0.95rem 2.4rem;
+      border-radius: 100px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+    }
+
+    .button-primary {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+      color: #030712;
+      box-shadow: 0 10px 30px var(--accent-glow);
+      border: none;
+    }
+
+    .button-primary:hover {
+      box-shadow: 0 15px 40px var(--accent-glow);
+      transform: translateY(-3px) scale(1.02);
+    }
+
+    .button-secondary {
+      background: var(--bg-glass);
+      border: 1px solid var(--border-glass);
+      color: #ffffff;
+      backdrop-filter: blur(16px);
+    }
+
+    .button-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--accent-cyan);
+      transform: translateY(-3px);
+    }
+
+    /* About Section */
+    .about__grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .about__subtitle {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.2rem;
+      color: #ffffff;
+      margin-bottom: 0.6rem;
+      text-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
+    }
+
+    .about__location-link {
+      color: var(--accent-cyan);
+      font-size: 0.95rem;
+      margin-bottom: 1.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      background: var(--bg-glass);
+      border: 1px solid var(--border-glass);
+      padding: 0.6rem 1.2rem;
+      border-radius: 100px;
+      backdrop-filter: blur(16px);
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .about__location-link:hover {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--accent-cyan);
+      transform: translateX(4px);
+    }
+
+    /* Personal Info Badges */
+    .about__personal-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 1.2rem;
+      margin: 1.8rem 0 2.2rem;
+    }
+
+    .info-badge {
+      background: var(--bg-glass);
+      border: 1px solid var(--border-glass);
+      border-radius: 18px;
+      padding: 1rem 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .info-badge:hover {
+      border-color: var(--accent-cyan);
+      transform: translateY(-3px);
+    }
+
+    .info-badge i {
+      font-size: 1.4rem;
+      color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 0.5rem;
+      border-radius: 12px;
+    }
+
+    .info-badge div span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .info-badge div p {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    /* Education Timeline */
+    .education__block {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.6rem;
+    }
+
+    .edu__item {
+      position: relative;
+      padding-left: 2rem;
+      border-left: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .edu__item::before {
+      content: '';
+      position: absolute;
+      left: -6px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 10px var(--accent-cyan);
+    }
+
+    .edu__item h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+    }
+
+    .edu__item span {
+      font-size: 0.88rem;
+      color: var(--accent-cyan);
+      font-weight: 600;
+    }
+
+    .edu__item p {
+      font-size: 0.95rem;
+      color: var(--text-dim);
+      margin-top: 0.2rem;
+    }
+
+    /* Right Image Showcase */
+    .about__image-container {
+      width: 100%;
+      max-width: 480px;
+      aspect-ratio: 1 / 1;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid var(--border-glass);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+      background: var(--bg-glass);
+      position: relative;
+      display: block;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .about__home-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .about__image-container:hover .about__home-img {
+      transform: scale(1.06);
+    }
+
+    .about__image-badge {
+      position: absolute;
+      bottom: 1.2rem;
+      left: 1.2rem;
+      right: 1.2rem;
+      padding: 1rem 1.3rem;
+      background: rgba(10, 15, 26, 0.75);
+      border: 1px solid var(--border-glass);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+
+    .about__image-container:hover .about__image-badge {
+      border-color: var(--accent-cyan);
+    }
+
+    .about__image-badge span {
+      font-family: 'Space Grotesk', sans-serif;
+      color: var(--accent-cyan);
+      font-weight: 700;
+      font-size: 1rem;
+      display: block;
+    }
+
+    .about__image-badge p {
+      line-height: 1.4;
+      color: var(--text-dim);
+      font-size: 0.82rem;
+    }
+
+    .map-action-icon {
+      font-size: 1.6rem;
+      color: var(--accent-cyan);
+      margin-left: 0.8rem;
+      transition: transform 0.3s ease;
+    }
+
+    .about__image-container:hover .map-action-icon {
+      transform: scale(1.2) rotate(-15deg);
+    }
+
+    /* Passions Section: Horizontal Layout (Text Left, Image Right) */
+    .passions__list {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .passion__row {
+      background: var(--bg-glass);
+      border: 1px solid var(--border-glass);
+      border-radius: 24px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .passion__row:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-hover);
+      box-shadow: 0 20px 45px rgba(56, 189, 248, 0.2);
+    }
+
+    .passion__text-side {
+      padding: 2.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .passion__header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .passion__icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid var(--border-glass);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      color: var(--accent-cyan);
+      flex-shrink: 0;
+    }
+
+    .passion__info h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .passion__desc {
+      color: var(--text-dim);
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .passion__image-side {
+      width: 100%;
+      height: 100%;
+      min-height: 220px;
+      overflow: hidden;
+      background: #030712;
+    }
+
+    .passion__image-side img,
+    .passion__image-side video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .passion__row:hover .passion__image-side img,
+    .passion__row:hover .passion__image-side video {
+      transform: scale(1.08);
+    }
+
+    /* Contact Section */
+    .contact__container {
+      display: flex;
+      justify-content: center;
+    }
+
+    .contact__form {
+      width: 100%;
+      max-width: 700px;
+      background: var(--bg-glass-strong);
+      border: 1px solid var(--border-glass);
+      border-radius: 28px;
+      padding: 3.5rem;
+      backdrop-filter: blur(24px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .contact__input {
+      width: 100%;
+      background: rgba(3, 7, 18, 0.6);
+      border: 1px solid var(--border-glass);
+      border-radius: 16px;
+      padding: 1.1rem 1.4rem;
+      color: #ffffff;
+      font-size: 0.95rem;
+      margin-bottom: 1.4rem;
+      outline: none;
+      transition: all 0.3s ease;
+      font-family: inherit;
+    }
+
+    .contact__input:focus {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 16px var(--accent-glow);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-glass);
+      padding: 3.5rem 0;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.88rem;
+      letter-spacing: 0.5px;
+      background: rgba(3, 7, 18, 0.5);
+      backdrop-filter: blur(10px);
+    }
+
+    @media (max-width: 900px) {
+      .header {
+        width: calc(100% - 2rem);
+        top: 1rem;
+      }
+      .about__grid {
+        grid-template-columns: 1fr;
+        gap: 2.8rem;
+      }
+      .about__image-container {
+        margin: 0 auto;
+      }
+      .passion__row {
+        grid-template-columns: 1fr;
+      }
+      .passion__image-side {
+        height: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Minimalist Preloader -->
+  <div id="preloader">
+    <div class="loader-title">CLISTON LOBO</div>
+    <div class="loader-line"></div>
+  </div>
+
+  <!-- Crisp Visible Background Image -->
+  <div class="bg-canvas"></div>
+  <div class="bg-overlay"></div>
+
+  <!-- Floating Navigation -->
+  <header class="header">
+    <nav class="nav">
+      <a href="#home" class="nav__logo">CLISTON LOBO</a>
+      <ul class="nav__list">
+        <li><a href="#home" class="nav__link">Home</a></li>
+        <li><a href="#about" class="nav__link">About</a></li>
+        <li><a href="#passions" class="nav__link">Passions</a></li>
+        <li><a href="#contact" class="nav__link">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="home" id="home">
+      <div class="home__data">
+        <h1 class="home__title" id="heroTitle">Hi, I'm <span class="home__title-color">Cliston Lieon Lobo</span></h1>
+
+        <div class="button-group" id="heroButtonGroup">
+          <a href="#contact" class="button button-primary"><i class='bx bx-paper-plane'></i> Get in Touch</a>
+          <a href="#passions" class="button button-secondary"><i class='bx bx-compass'></i> Explore Passions</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about section" id="about">
+      <h2 class="section-title reveal-left">About Me</h2>
+
+      <div class="about__grid">
+        <!-- Left Info Column -->
+        <div class="about__info-col reveal-left">
+          <h3 class="about__subtitle">Cliston Lieon Lobo</h3>
+          
+          <a href="https://www.google.com/maps/search/?api=1&query=12.895609,75.017281" target="_blank" rel="noopener noreferrer" class="about__location-link">
+            <i class='bx bx-map-pin'></i> Cliston Mansion, Mitha Area House, Modankap, Amtady Village, Bantwal Taluk
+          </a>
+
+          <!-- Key Stats Badges -->
+          <div class="about__personal-info">
+            <div class="info-badge">
+              <i class='bx bx-calendar-event'></i>
+              <div>
+                <span>Date of Birth</span>
+                <p>03 / 08 / 2004</p>
+              </div>
+            </div>
+
+            <div class="info-badge">
+              <i class='bx bx-user-pin'></i>
+              <div>
+                <span>Present Age</span>
+                <p>21 Years</p>
+              </div>
+            </div>
+
+            <div class="info-badge">
+              <i class='bx bx-pray'></i>
+              <div>
+                <span>Religion</span>
+                <p>Christian</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Education Timeline -->
+          <div class="education__block">
+            <div class="edu__item">
+              <h4>St Joseph Engineering College, Vamanjoor</h4>
+              <span>2022 - 2026</span>
+              <p>BE in Computer Science and Business Systems</p>
+            </div>
+            <div class="edu__item">
+              <h4>Carmel Pre-University College, Bantwal</h4>
+              <span>2021 - 2022</span>
+              <p>Class XII</p>
+            </div>
+            <div class="edu__item">
+              <h4>Infant Jesus English Medium School, Bantwal</h4>
+              <span>2019 - 2020</span>
+              <p>Class X</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Showcase Image -->
+        <a href="https://www.google.com/maps/search/?api=1&query=12.895609,75.017281" target="_blank" rel="noopener noreferrer" class="about__image-container reveal-right">
+          <img src="assets/img/home.jpg" alt="Cliston Mansion, Modankap, Amtady" class="about__home-img" width="1728" height="1728" />
+          <div class="about__image-badge">
+            <div>
+              <span>Cliston Mansion</span>
+              <p>Mitha Area House, Modankap, Amtady Village, Bantwal Taluk</p>
+            </div>
+            <i class='bx bx-directions map-action-icon'></i>
+          </div>
         </a>
-        <a href="https://github.com/ClistonLobo06" class="home__social-icon" target="_blank">
-            <i class='bx bxl-github'></i>
-        </a>
-    </div>
-    
-    <div class="home__img">
-        <svg class="home__blob" viewBox="0 0 479 467" xmlns="http://www.w3.org/2000/svg">
-            <mask id="mask0" mask-type="alpha">
-                <path d="M9.19 145.96C34.02 76.58 114.86 54.73 184.11 29.48C245.80 6.98 311.86 -14.95 370.73 14.14C431.20 44.02 467.94 107.50 477.19 174.31C485.89 237.22 454.93 294.37 416.50 344.95C373.74 401.24 326.06 462.80 255.44 466.18C179.41 469.83 111.55 422.13 65.15 361.80C17.48 299.81 -17.16 219.58 9.19 145.96Z"/>
-            </mask>
-            <g mask="url(#mask0)">
-                <path d="M9.19 145.96C34.02 76.58 114.86 54.73 184.11 29.48C245.80 6.98 311.86 -14.95 370.73 14.14C431.20 44.02 467.94 107.50 477.19 174.31C485.89 237.22 454.93 294.37 416.50 344.95C373.74 401.24 326.06 462.80 255.44 466.18C179.41 469.83 111.55 422.13 65.15 361.80C17.48 299.81 -17.16 219.58 9.19 145.96Z"/>
-                <image class="home__blob-img" x="50" y="60" href="assets/img/perfil.png"/>
-            </g>
-        </svg>
-    </div>
-</section>
+      </div>
+    </section>
 
-            <!--===== ABOUT =====-->
-            <section class="about section " id="about">
-                <h2 class="section-title">About</h2>
+    <!-- Passions & Hobbies (Text Left, Image Right) -->
+    <section class="passions section" id="passions">
+      <h2 class="section-title reveal-left">Passions &amp; Hobbies</h2>
 
-                <div class="about__container bd-grid">
-                    <div class="about__img">
-                        <img src="assets/img/about.jpg" alt="">
-                    </div>
-                    
-                    <div>
-                        <h2 class="about__subtitle">Cliston Lieon Lobo</h2>
-                        <p class="about__text">I am a final-year B.E. student specializing in Computer Science and Business Systems at St. Joseph’s College of Engineering, Vamanjoor. Passionate about blending technology with business insights, I am eager to apply my skills in programming, problem-solving, and data-driven decision-making to real-world challenges.</p>           
-                    </div>                                   
-                </div>
-            </section>
-             
-            <section class="projects section" id="projects">
-                <h2 class="section-title">Projects</h2>
-              
-                <div class="projects__container bd-grid">
-                  <div class="project__item">
-                    
-                    <h3 class="project__title">Car Rental System Using DBMS </h3>
-                    <p class="project__description">A database-driven application for managing car rental operations, including vehicle inventory, booking, returns, and customer records. Designed using SQL for efficient data handling and quick access.</p>
-                    <a href="https://github.com/ClistonLobo06/Car-Rental.git" class="project__link">View Code</a>
-                  </div>
-              
-                  <div class="project__item">
-                  
-                    <h3 class="project__title">Plant Disease Detection Using ML</h3>
-                    <p class="project__description">A machine learning model that identifies plant diseases from leaf images. Uses image processing and classification algorithms to help farmers detect issues early and improve crop health.</p>
-                    <a href="https://github.com/ClistonLobo06/Plant-Disease-Detection-Using-Machine-Learning.git" class="project__link">View Code</a>
-                  </div>
-                </div>
-              </section>
-              
-           
+      <div class="passions__list">
+        <!-- 1. Automobiles & Rides -->
+        <div class="passion__row reveal-left">
+          <div class="passion__text-side">
+            <div class="passion__header">
+              <div class="passion__icon"><i class='bx bx-car'></i></div>
+              <div class="passion__info">
+                <h3>Automobiles &amp; Rides</h3>
+              </div>
+            </div>
+            <p class="passion__desc">Enthusiastic about road adventures, engine mechanics, and high-performance automotive culture.</p>
+          </div>
+          <div class="passion__image-side">
+            <img src="assets/img/hobbies/automobile.jpg" alt="Automobiles & Rides" onerror="this.src='https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=800&auto=format&fit=crop&q=80'" />
+          </div>
+        </div>
 
-            <!--===== CONTACT =====-->
-            <section class="contact section" id="contact">
-                <h2 class="section-title">Contact</h2>
+        <!-- 2. Vehicle Restoration -->
+        <div class="passion__row reveal-left">
+          <div class="passion__text-side">
+            <div class="passion__header">
+              <div class="passion__icon"><i class='bx bx-wrench'></i></div>
+              <div class="passion__info">
+                <h3>Vehicle Restoration</h3>
+              </div>
+            </div>
+            <p class="passion__desc">Enjoying the tactile process of bringing classic, rugged machines back to life with care and detail.</p>
+          </div>
+          <div class="passion__image-side">
+            <img src="assets/img/hobbies/restoration.jpg" alt="Vehicle Restoration" onerror="this.src='https://images.unsplash.com/photo-1486006920555-c77dce18193b?w=800&auto=format&fit=crop&q=80'" />
+          </div>
+        </div>
 
-                <div class="contact__container bd-grid">
-                    <form action="" class="contact__form">
-                        <input type="text" placeholder="Name" class="contact__input">
-                        <input type="mail" placeholder="Email" class="contact__input">
-                        <textarea name="" id="" cols="0" rows="10" class="contact__input"></textarea>
-                        <input type="button" value="Submit" class="contact__button button">
-                    </form>
-                </div>
-            </section>
-        </main>
+        <!-- 3. Trekking & Outdoors -->
+        <div class="passion__row reveal-left">
+          <div class="passion__text-side">
+            <div class="passion__header">
+              <div class="passion__icon"><i class='bx bx-landscape'></i></div>
+              <div class="passion__info">
+                <h3>Trekking &amp; Outdoors</h3>
+              </div>
+            </div>
+            <p class="passion__desc">Escaping into the wild, conquering summits, and finding peaceful balance in nature's quiet spaces.</p>
+          </div>
+          <div class="passion__image-side">
+            <img src="assets/img/hobbies/trekking.jpg" alt="Trekking & Outdoors" onerror="this.src='https://images.unsplash.com/photo-1551632811-561732d1e306?w=800&auto=format&fit=crop&q=80'" />
+          </div>
+        </div>
 
-      
+        <!-- 4. Photography -->
+        <div class="passion__row reveal-left">
+          <div class="passion__text-side">
+            <div class="passion__header">
+              <div class="passion__icon"><i class='bx bx-camera'></i></div>
+              <div class="passion__info">
+                <h3>Photography</h3>
+              </div>
+            </div>
+            <p class="passion__desc">Framing raw emotion, golden hour hues, and scenic perspectives from every road trip.</p>
+          </div>
+          <div class="passion__image-side">
+            <img src="assets/img/hobbies/photography.jpg" alt="Photography" onerror="this.src='https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800&auto=format&fit=crop&q=80'" />
+          </div>
+        </div>
 
-        <!--===== SCROLL REVEAL =====-->
-        <script src="https://unpkg.com/scrollreveal"></script>
+        <!-- 5. Content Creation -->
+        <div class="passion__row reveal-left">
+          <div class="passion__text-side">
+            <div class="passion__header">
+              <div class="passion__icon"><i class='bx bx-video-recording'></i></div>
+              <div class="passion__info">
+                <h3>Content Creation</h3>
+              </div>
+            </div>
+            <p class="passion__desc">Translating personal journeys, experiences, and visual ideas into engaging digital media.</p>
+          </div>
+          <div class="passion__image-side">
+            <img src="assets/img/hobbies/content_creation.jpg" alt="Content Creation" onerror="this.src='https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=800&auto=format&fit=crop&q=80'" />
+          </div>
+        </div>
 
-        <!--===== MAIN JS =====-->
-        <script src="assets/js/main.js"></script>
-    </body>
+        <!-- 6. Sketching & Art -->
+        <div class="passion__row reveal-left">
+          <div class="passion__text-side">
+            <div class="passion__header">
+              <div class="passion__icon"><i class='bx bx-palette'></i></div>
+              <div class="passion__info">
+                <h3>Sketching &amp; Art</h3>
+              </div>
+            </div>
+            <p class="passion__desc">Expressing concepts and visual styles through pencil strokes, shading, and creative illustrations.</p>
+          </div>
+          <div class="passion__image-side">
+            <img src="assets/img/hobbies/sketching.jpg" alt="Sketching & Art" onerror="this.src='https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=800&auto=format&fit=crop&q=80'" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact section" id="contact">
+      <h2 class="section-title reveal-left">Get In Touch</h2>
+
+      <div class="contact__container">
+        <form class="contact__form reveal-left">
+          <input type="text" placeholder="Your Name" class="contact__input" required />
+          <input type="email" placeholder="Your Email" class="contact__input" required />
+          <textarea placeholder="Write your message..." rows="6" class="contact__input" required></textarea>
+          <button type="submit" class="button button-primary" style="width: 100%; justify-content: center;">
+            Send Message <i class='bx bx-paper-plane'></i>
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Cliston Lieon Lobo • Modankap, Amtady, Bantwal</p>
+  </footer>
+
+  <!-- Preloader & Slide-In Animation Handler -->
+  <script>
+    function dismissPreloader() {
+      const preloader = document.getElementById('preloader');
+      const heroTitle = document.getElementById('heroTitle');
+      const heroButtonGroup = document.getElementById('heroButtonGroup');
+
+      if (preloader && !preloader.classList.contains('fade-out')) {
+        preloader.classList.add('fade-out');
+
+        setTimeout(() => {
+          if (heroTitle) heroTitle.classList.add('slide-in');
+          if (heroButtonGroup) heroButtonGroup.classList.add('slide-in');
+        }, 300);
+      }
+    }
+
+    window.addEventListener('load', () => {
+      setTimeout(dismissPreloader, 600);
+    });
+
+    setTimeout(dismissPreloader, 2000);
+  </script>
+
+  <!-- ScrollReveal Animation -->
+  <script src="https://unpkg.com/scrollreveal"></script>
+  <script>
+    if (typeof ScrollReveal !== 'undefined') {
+      const sr = ScrollReveal({
+        distance: '50px',
+        duration: 1000,
+        delay: 80,
+        easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+        reset: false
+      });
+
+      sr.reveal('.reveal-left', { origin: 'left' });
+      sr.reveal('.reveal-right', { origin: 'right' });
+    }
+  </script>
+</body>
 </html>
